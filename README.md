@@ -21,7 +21,7 @@ npm run build
 ## Source layout
 
 - `public/index.html`: the full landing page.
-- `public/pricing.html`: Crescent Cloud plans and prices. Its buttons link to accounts.crescentbrowser.com; the website takes no payment and loads no payment script.
+- `public/pricing.html`: Crescent Cloud plans and prices. Its buttons link to accounts.crescentbrowser.com, which leads on to Stripe Checkout; the website takes no payment and loads no payment script.
 - `public/styles.css`: the approved appearance, device illustrations, responsive layout, and legal-page styling.
 - `public/data.js`: the 28 native theme combinations and local brand-asset paths/names.
 - `public/scripts/prism.js`: native Prism facet drawing port.
