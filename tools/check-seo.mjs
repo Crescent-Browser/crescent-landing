@@ -7,6 +7,7 @@ const pages = new Map([
   ['privacy.html', origin + '/privacy.html'],
   ['terms.html', origin + '/terms.html'],
   ['notices.html', origin + '/notices.html'],
+  ['pricing.html', origin + '/pricing.html'],
 ]);
 const titles = new Set();
 const descriptions = new Set();
