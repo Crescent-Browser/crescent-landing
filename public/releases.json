@@ -1,6 +1,17 @@
 {
   "schemaVersion": 1,
   "repository": "Crescent-Browser/crescent-browser",
-  "release": null,
-  "downloads": []
+  "release": {
+    "tag": "browser-v0.1.0",
+    "url": "https://github.com/Crescent-Browser/crescent-browser/releases/tag/browser-v0.1.0"
+  },
+  "downloads": [
+    {
+      "target": "macos-arm64",
+      "name": "Crescent-Browser-v0.1.0-macos-arm64.dmg",
+      "url": "https://github.com/Crescent-Browser/crescent-browser/releases/download/browser-v0.1.0/Crescent-Browser-v0.1.0-macos-arm64.dmg",
+      "size": 180638728,
+      "sha256": "431f204c192c14213d824a56aa4b799d4bc54cfb8c9e8582f76b36d7843a6f5b"
+    }
+  ]
 }

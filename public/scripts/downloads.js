@@ -32,10 +32,11 @@
         document.querySelectorAll('[data-download-label]').forEach(el => { el.textContent = 'Get release updates'; });
         return;
       }
+      const version = routing.versionOf(catalog.release.tag);
       document.querySelector('.download-help').hidden = false;
-      status.textContent = `Crescent Browser ${catalog.release.tag} · Choose your installer below.`;
+      status.textContent = `Crescent Browser ${version} · Choose your installer below.`;
       const faq = document.querySelector('[data-release-status]');
-      if (faq) faq.textContent = `Crescent Browser ${catalog.release.tag} is available. Downloads lists the platforms included in this release.`;
+      if (faq) faq.textContent = `Crescent Browser ${version} is available. Downloads lists the platforms included in this release.`;
       for (const asset of catalog.downloads) {
         const item = document.createElement('li');
         const link = document.createElement('a');
@@ -56,7 +57,7 @@
         const label = link.querySelector('[data-download-label]');
         if (target) {
           link.href = target.url; label.textContent = `Download for ${names[os]}`;
-          link.setAttribute('aria-label', `Download Crescent Browser ${catalog.release.tag} for ${routing.targets[target.target][3]}`);
+          link.setAttribute('aria-label', `Download Crescent Browser ${version} for ${routing.targets[target.target][3]}`);
         } else {
           label.textContent = os ? `Choose ${names[os]} download` : 'View desktop downloads';
         }
