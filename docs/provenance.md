@@ -42,7 +42,7 @@ The website does not collect data or perform real sync, migration, sign-in, or p
 
 ### Crescent Cloud pricing (2026-12-11)
 
-Plans, prices, device and storage limits, the Plus launch offer and its notice period, tax and currency handling, and the failed-payment grace period on `pricing.html` and in the terms are owner-provided product facts. The page marks Crescent Cloud hosting as coming soon in one element (`.pricing-soon`) to remove at launch. The launch offer has no fixed end date, so the page shows no countdown or end date. Subscribe buttons open accounts.crescentbrowser.com, where the visitor signs in and continues to Stripe Checkout; this website takes no payment and loads no Stripe script. No offers or prices appear in structured data.
+Plans, prices, device and storage limits, the Plus launch offer and its notice period, tax and currency handling, and the failed-payment grace period on `pricing.html` and in the terms are owner-provided product facts. Crescent Cloud hosting opened to everyone with Crescent Browser 0.1.2 for Mac (owner decision, 2026-12-16). One element (`.pricing-soon`) says which version it needs and what it does not do yet: moving an existing Hub, and Crescent Mobile. Shorten it as those ship. The launch offer has no fixed end date, so the page shows no countdown or end date. Subscribe buttons open accounts.crescentbrowser.com, where the visitor signs in and continues to Stripe Checkout; this website takes no payment and loads no Stripe script. No offers or prices appear in structured data.
 
 ## References
 
