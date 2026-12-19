@@ -23,6 +23,7 @@
       const response = await fetch(new URL('releases.json', document.baseURI), { credentials: 'omit', cache: 'no-store', redirect: 'error' });
       if (!response.ok) throw new Error('Catalog unavailable');
       const catalog = routing.validate(await response.json());
+      document.dispatchEvent(new CustomEvent('crescent:catalog', { detail: catalog }));
       if (!catalog.release || !catalog.downloads.length) {
         status.textContent = 'Public installers are not available yet. Follow the project for release updates.';
         const updates = document.createElement('a');
@@ -36,7 +37,7 @@
       document.querySelector('.download-help').hidden = false;
       status.textContent = `Crescent Browser ${version} · Choose your installer below.`;
       const faq = document.querySelector('[data-release-status]');
-      if (faq) faq.textContent = `Crescent Browser ${version} is available. Downloads lists the platforms included in this release.`;
+      if (faq) faq.textContent = `Crescent Browser ${version} is available for desktop. Downloads lists the platforms included in this release.`;
       for (const asset of catalog.downloads) {
         const item = document.createElement('li');
         const link = document.createElement('a');

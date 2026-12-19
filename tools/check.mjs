@@ -54,6 +54,18 @@ for (const path of await files(root)) {
     if (/localStorage|sessionStorage|document\.cookie/.test(content) || (/\bfetch\(/.test(content) && !permittedCatalog)) errors.push(`${path}: unexpected storage/network API`);
   }
 }
+// The plans are written out on both pages. Names, prices, billing, limits and account links must match.
+async function plans(page) {
+  const html = await readFile(resolve(root, page), 'utf8');
+  const fact = /data-interval-option="([^"]+)"|<h[23][^>]*>([^<]+)<|class="pricing-(?:badge|was|amount|per|billing)">([^<]+)<|<li>([\s\S]*?)<\/li>|href="(https:\/\/accounts\.[^"]+)"/g;
+  return [...html.matchAll(/<article class="pricing-plan[\s\S]*?<\/article>/g)]
+    .map(([article]) => [...article.matchAll(fact)].map(match => match.slice(1).find(Boolean)));
+}
+const [landingPlans, pricingPlans] = [await plans('index.html'), await plans('pricing.html')];
+if (landingPlans.length !== 3 || pricingPlans.length !== 3) errors.push(`Expected 3 plans on index.html and pricing.html, found ${landingPlans.length} and ${pricingPlans.length}`);
+for (const [index, plan] of pricingPlans.entries()) {
+  if (JSON.stringify(plan) !== JSON.stringify(landingPlans[index])) errors.push(`Plan ${index + 1} differs.\n  index.html:   ${JSON.stringify(landingPlans[index])}\n  pricing.html: ${JSON.stringify(plan)}`);
+}
 const data = await readFile(resolve(root, 'data.js'), 'utf8');
 const assetMap = JSON.parse(data.match(/window\.CrescentBrandAssets = (\{[\s\S]*?\});/)[1]);
 for (const ref of Object.values(assetMap)) await checkLocal(ref, resolve(root, 'index.html'));
@@ -64,4 +76,4 @@ for (const asset of manifest.assets) {
   if (hash !== asset.sha256) errors.push(`Brand artwork changed: ${asset.file}`);
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`Verified ${checked} local references, page anchors, JavaScript syntax, and ${manifest.assets.length} original brand asset hashes.`);
+console.log(`Verified ${checked} local references, page anchors, matching plan prices, JavaScript syntax, and ${manifest.assets.length} original brand asset hashes.`);
