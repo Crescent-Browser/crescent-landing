@@ -60,7 +60,7 @@
           link.href = target.url; label.textContent = `Download for ${names[os]}`;
           link.setAttribute('aria-label', `Download Crescent Browser ${version} for ${routing.targets[target.target][3]}`);
         } else {
-          label.textContent = os ? `Choose ${names[os]} download` : 'View desktop downloads';
+          label.textContent = routing.offers(catalog, os).length ? `Choose ${names[os]} download` : 'View desktop downloads';
         }
       });
     } catch {
