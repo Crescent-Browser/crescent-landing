@@ -58,5 +58,13 @@
     const list = catalog.downloads.filter(asset => targets[asset.target][0] === os);
     return list.find(asset => asset.target === `${os}-universal`) || (arch ? list.find(asset => asset.target === `${os}-${arch}`) : null) || null;
   }
-  globalThis.CrescentReleaseRouting = Object.freeze({ repository, targets, desktopVersion, versionOf, platform, architecture, validate, select });
+  // Every installer to show for an operating system when the visitor picks it by hand: the universal one
+  // alone if there is one, otherwise one per architecture in the order of `targets`.
+  function offers(catalog, os) {
+    const list = Object.keys(targets).filter(target => targets[target][0] === os)
+      .map(target => catalog.downloads.find(asset => asset.target === target)).filter(Boolean);
+    const universal = list.find(asset => asset.target === `${os}-universal`);
+    return universal ? [universal] : list;
+  }
+  globalThis.CrescentReleaseRouting = Object.freeze({ repository, targets, desktopVersion, versionOf, platform, architecture, validate, select, offers });
 })();

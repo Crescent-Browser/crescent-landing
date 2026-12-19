@@ -20,6 +20,18 @@ test('does not guess Mac architecture from Intel-looking Safari user agent', () 
   assert.equal(r.select(catalog, 'macos', null), null);
   assert.equal(r.select(catalog, 'macos', 'arm64').target, 'macos-arm64');
 });
+test('a platform picked by hand offers the universal installer, or one per architecture', () => {
+  const of = (...wanted) => ({ ...catalogFromRelease(release()), downloads: wanted.flatMap(target => catalogFromRelease(release(target)).downloads) });
+  const offered = (catalog, os) => r.offers(catalog, os).map(asset => asset.target);
+  assert.deepEqual(offered(of('macos-arm64'), 'macos'), ['macos-arm64']);
+  assert.deepEqual(offered(of('macos-x64', 'macos-arm64'), 'macos'), ['macos-arm64', 'macos-x64']);
+  assert.deepEqual(offered(of('macos-arm64', 'macos-universal'), 'macos'), ['macos-universal']);
+  assert.deepEqual(offered(of('macos-arm64'), 'windows'), []);
+  assert.deepEqual(offered(of('macos-arm64', 'windows-x64', 'linux-arm64'), 'windows'), ['windows-x64']);
+  assert.deepEqual(offered(of('macos-arm64', 'windows-x64', 'linux-arm64'), 'linux'), ['linux-arm64']);
+  assert.deepEqual(offered(of('macos-arm64'), 'android'), []);
+  assert.deepEqual(offered({ schemaVersion: 1, repository: r.repository, release: null, downloads: [] }, 'macos'), []);
+});
 test('mobile, iPad desktop mode, and ChromeOS never receive a desktop binary automatically', () => {
   for (const nav of [{ userAgent: 'Android Linux', platform: 'Linux' }, { userAgent: 'iPhone' }, { userAgent: 'Macintosh', platform: 'MacIntel', maxTouchPoints: 5 }, { userAgent: 'CrOS x86_64', userAgentData: { platform: 'Linux' } }]) assert.equal(r.platform(nav), null);
 });

@@ -21,15 +21,15 @@ npm run build
 ## Source layout
 
 - `public/index.html`: the full landing page.
-- `public/pricing.html`: Crescent Cloud plans and prices. Its buttons link to accounts.crescentbrowser.com, which leads on to Stripe Checkout; the website takes no payment and loads no payment script.
+- `public/pricing.html`: Crescent Cloud plans and prices. The landing page’s pricing section repeats them, and `npm run check` fails if they differ. Its buttons link to accounts.crescentbrowser.com, which leads on to Stripe Checkout; the website takes no payment and loads no payment script.
 - `public/styles.css`: the approved appearance, device illustrations, responsive layout, and legal-page styling.
 - `public/data.js`: the 28 native theme combinations and local brand-asset paths/names.
 - `public/scripts/prism.js`: native Prism facet drawing port.
 - `public/scripts/mobile.js`: the mobile UI and Share → Profile → pin-success demonstration.
 - `public/scripts/motion.js`: reversible device reveals, floating motion, and the pausable mobile tour.
 - `public/scripts/profiles.js`: the independent Work, Personal, and Creative carousel, with four Favorites and five app tabs per Profile.
-- `public/app.js`: command search, connection choices, and the keyboard-accessible platform selector.
-- `public/scripts/pricing.js`: the pricing page's monthly/yearly switch. Without it, both intervals are listed.
+- `public/app.js`: command search, connection choices, and the keyboard-accessible platform selector, which shows the installers from the release catalog that `scripts/downloads.js` loads.
+- `public/scripts/pricing.js`: the monthly/yearly switch on the landing and pricing pages. Without it, both intervals are listed.
 - `public/scripts/migration.js`: browser-specific source windows and a replayable move into Crescent.
 - `public/assets/`: the Prism artwork, Outfit font/license, and original brand SVGs with source and license records.
 

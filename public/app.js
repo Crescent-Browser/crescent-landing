@@ -26,6 +26,38 @@
     android:{name:'Android',title:'Your favorite internet, in your pocket.',description:'Explore mobile search, your Profiles, and a home for the tabs worth keeping.'}
   };
   const platformButtons=[...document.querySelectorAll('[data-platform]')];
+  const releasesPage='https://github.com/Crescent-Browser/crescent-browser/releases';
+  const appStorePage='https://apps.apple.com/app/id6838622148';
+  const systems={macos:'Mac',windows:'Windows',linux:'Linux'};
+  let catalog=null;
+  // Installers come from the catalog that scripts/downloads.js loads; nothing is requested here.
+  const installersFor=key=>catalog&&systems[key]?globalThis.CrescentReleaseRouting.offers(catalog,key):[];
+  const stateFor=key=>key==='ios'?'App Store':key==='macos'||installersFor(key).length?'Download':'Coming soon';
+  function downloadButton(href,text){
+    const link=document.createElement('a');
+    link.className='platform-button';link.href=href;link.textContent=text;
+    return link;
+  }
+  function showActions(panel,key){
+    const installers=installersFor(key), soon=stateFor(key)==='Coming soon', ios=key==='ios';
+    const buttons=panel.querySelector('[data-platform-downloads]'), meta=panel.querySelector('[data-platform-meta]');
+    const version=panel.querySelector('[data-platform-version]'), notes=panel.querySelector('[data-platform-notes]');
+    const architecture=asset=>globalThis.CrescentReleaseRouting.targets[asset.target][3].split(' · ')[1];
+    let links=[];
+    if(ios){
+      const store=downloadButton(appStorePage,'Get it on the App Store ↗');
+      store.target='_blank';store.rel='noopener noreferrer';links=[store];
+    }else if(installers.length){
+      links=installers.map(asset=>downloadButton(asset.url,'Download for '+systems[key]+(installers.length>1?' · '+architecture(asset):'')));
+    }else if(!soon)links=[downloadButton(releasesPage,'Download for '+systems[key])];
+    buttons.replaceChildren(...links);buttons.hidden=soon;
+    meta.hidden=ios||soon;
+    version.hidden=!installers.length;
+    version.textContent=installers.length?'Version '+globalThis.CrescentReleaseRouting.versionOf(catalog.release.tag).slice(1)+(installers.length===1?' · '+architecture(installers[0]):''):'';
+    notes.href=installers.length?catalog.release.url:releasesPage;
+    panel.querySelector('[data-platform-soon]').hidden=!soon;
+    panel.querySelector('[data-platform-link]').hidden=soon;
+  }
   function selectPlatform(button){
     const key=button.dataset.platform, platform=platforms[key], mobile=key==='ios'||key==='android';
     platformButtons.forEach(b=>{b.setAttribute('aria-selected',String(b===button));b.tabIndex=b===button?0:-1;});
@@ -36,6 +68,7 @@
     const link=panel.querySelector('[data-platform-link]');
     link.href=mobile?'#mobile-lab':'#try-themes';
     link.textContent='Explore the '+platform.name+' interface ↗';
+    showActions(panel,key);
     panel.querySelector('.platform-device').innerHTML=mobile?'<svg viewBox="0 0 32 44"><rect x="5" y="2" width="22" height="40" rx="5"/><path d="M12 7h8m-7 30h6"/></svg>':'<svg viewBox="0 0 48 40"><rect x="8" y="4" width="32" height="24" rx="3"/><path d="M3 32h42l-4 4H7Z"/></svg>';
   }
   platformButtons.forEach((button,index)=>{
@@ -46,5 +79,10 @@
       const next=event.key==='Home'?0:event.key==='End'?platformButtons.length-1:(index+(event.key==='ArrowRight'?1:-1)+platformButtons.length)%platformButtons.length;
       selectPlatform(platformButtons[next]);platformButtons[next].focus();
     });
+  });
+  document.addEventListener('crescent:catalog',event=>{
+    catalog=event.detail;
+    platformButtons.forEach(b=>{b.querySelector('[data-platform-state]').textContent=stateFor(b.dataset.platform);});
+    selectPlatform(platformButtons.find(b=>b.getAttribute('aria-selected')==='true'));
   });
 })();
