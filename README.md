@@ -2,7 +2,7 @@
 
 Official website: https://crescentbrowser.com/
 
-The approved Crescent Browser landing page: Playground’s pink/lavender visual direction, the “Bring back the joy of browsing” headline, the Prism mark, and locally bundled Outfit typography.
+The approved Crescent Browser landing page: Playground’s pink/lavender visual direction, the “The everyday fast browser you can customize to your needs” headline, the Prism mark, and locally bundled Outfit typography.
 
 ## Develop and build
 

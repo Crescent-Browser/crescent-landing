@@ -3082,3 +3082,27 @@ body{background:#f7f8fc}
  .refined-page .concept-nav { gap:10px; }
  .refined-page .concept-nav-action svg { display:none; }
 }
+
+/* Hero headline: longer slogan, so it is set smaller and wraps in two phrases. */
+.refined-page .concept-copy h1 {
+  font-size: clamp(34px, 3.7vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -1.7px;
+}
+@media (max-width: 1000px) {
+  .refined-page .concept-copy h1 {
+    font-size: clamp(32px, 4.8vw, 46px);
+    letter-spacing: -1.4px;
+  }
+}
+@media (max-width: 760px) {
+  .refined-page .concept-copy h1 {
+    font-size: clamp(32px, 8.6vw, 52px);
+  }
+}
+@media (max-width: 480px) {
+  .refined-page .concept-copy h1 {
+    font-size: 32px;
+    letter-spacing: -1.2px;
+  }
+}
