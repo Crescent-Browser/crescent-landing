@@ -58,8 +58,13 @@
   targetWindow.innerHTML = '<div class="mini-shell sidebar-shell" aria-hidden="true"><aside class="mini-sidebar crescent-mini-sidebar">' + dots + '<div class="mini-search">⌕ &nbsp; Search</div><div class="mini-favorites">' + favorites() + '</div><strong class="mini-space">◉ &nbsp; Work</strong><small class="mini-folder">⌑ &nbsp; The good stuff</small><div class="migrated-tabs">' + tabs() + '</div><span class="mini-new-tab">+ &nbsp; New tab</span><span class="mini-profile">W <i>Work</i><b>+</b></span></aside><div class="mini-content">' + url() + page() + '</div></div>';
   let current = 'Arc';
   let finishTimer = null;
+  // Import from Arc and Chrome ships in Crescent Browser for Mac; the other sources are still in development.
+  const importAvailable = name => name === 'Arc' || name === 'Chrome';
+  function importStatus(name) {
+    return importAvailable(name) ? 'Import is available in Crescent Browser for Mac.' : 'Migration in development.';
+  }
   function description(name) {
-    return name + ': ' + sources[name].detail + '. Illustration · migration in development.';
+    return name + ': ' + sources[name].detail + '. Illustration with sample content. ' + importStatus(name);
   }
   function stopMove() {
     clearTimeout(finishTimer);
@@ -83,7 +88,7 @@
     stopMove();
     feedback.textContent = 'Previewing the move: the same favorite tabs and custom names…';
     if (reduce.matches) {
-      feedback.textContent = current + ' → Crescent Browser · sample setup preview. Migration in development.';
+      feedback.textContent = current + ' → Crescent Browser · sample setup preview. ' + importStatus(current);
       return;
     }
     // Restart the CSS animation even when switching sources mid-move.
@@ -92,7 +97,7 @@
     playButton.disabled = true;
     finishTimer = setTimeout(() => {
       stopMove();
-      feedback.textContent = current + ' → Crescent Browser · sample setup preview. Migration in development.';
+      feedback.textContent = current + ' → Crescent Browser · sample setup preview. ' + importStatus(current);
     }, 2100);
   }
   document.querySelectorAll('[data-import-source]').forEach(button => button.addEventListener('click', () => {

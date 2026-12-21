@@ -1,6 +1,6 @@
 # Landing source and claim provenance
 
-Updated 2026-11-13. The owner-approved landing design is now the production source in `public/`.
+Updated 2026-12-21. The owner-approved landing design is now the production source in `public/`.
 
 ## Assets
 
@@ -22,7 +22,7 @@ The landing uses evergreen presentation copy. Wide desktop hero devices are visi
 
 ### Migration illustration references (2026-11-13)
 
-The five source windows are original HTML/CSS interpretations, not screenshots or copied UI code. All tabs, names, and page content are synthetic. The shared sample tabs illustrate the proposed migration experience; full setup and configuration parity remain in development.
+The five source windows are original HTML/CSS interpretations, not screenshots or copied UI code. All tabs, names, and page content are synthetic. The shared sample tabs illustrate the migration experience. Import from Arc and Chrome ships in Crescent Browser for Mac (release notes for desktop-v0.1.4 and desktop-v0.1.5); the scene says so for those two sources. Zen, Dia and Firefox stay labelled as in development, and full setup and configuration parity is not claimed.
 
 - Arc: its sidebar model, Favorites, pinned tabs, folders, and Spaces. Reference: https://resources.arc.net/ and the official https://arc.net/ migration overview.
 - Chrome: the familiar horizontal-tab configuration, rounded omnibox, profile control, tab groups, and bookmarks bar. Reference: https://www.google.com/chrome/ . Chrome also offers vertical tabs; the illustration deliberately shows its horizontal layout.
@@ -30,13 +30,13 @@ The five source windows are original HTML/CSS interpretations, not screenshots o
 - Dia: the current official demo's cream/yellow sidebar, three Favorites, tab groups, and Chats control. Reference: https://www.diabrowser.com/ (hero video poster). This depicts Dia's controls only; Crescent has no AI integration.
 - Firefox: a horizontal-tab configuration with a separate address toolbar, tracking-protection shield, bookmarks, extensions, and application menu. Reference: https://www.firefox.com/en-US/browsers/desktop/ .
 
-The owner requested “New browser. Same look and config.” as the migration headline. It expresses the intended experience; the scene explicitly labels migration as in development. The bottom download section was removed; its verified release catalog is now accessible on demand through the download links.
+The owner requested “New browser. Same look and config.” as the migration headline. It expresses the intended experience; the scene labels Arc and Chrome import as available on Mac and the other sources as in development. The bottom download section was removed; its verified release catalog is now accessible on demand through the download links.
 
 ## Product boundaries
 
-The browser uses Chromium’s full browser foundation. Desktop scope includes macOS, Windows, and Linux; current native development evidence is on macOS. Release availability is not asserted. Full extension compatibility and complete migration remain under validation.
+The browser uses Chromium’s full browser foundation. Desktop releases are published for macOS only (Apple silicon, macOS 15.4 or later; signed and notarized, with in-browser updates), the latest being desktop-v0.1.5 on 2026-12-21. Windows and Linux are not available, and the page says so. Full extension compatibility remains under validation.
 
-Crescent Mobile, same-account continuity, secure pairing, personal Hub transport, and Crescent Cloud are in development. Tailscale represents an optional network path around a personal Hub, not a deployed integration. Cookies and site storage never sync. No cloud-synced article library, AI integration, or comparative speed claim is advertised. The final browser license remains under completion. iOS feasibility under the no-WebKit constraint is unresolved.
+Syncing between Macs through a personal Hub on your own Mac, and through Crescent Cloud (hosted, paid, end-to-end encrypted), ships in the Mac browser from desktop-v0.1.2 and desktop-v0.1.4. Crescent Mobile is distributed through TestFlight. Tailscale represents an optional network path around a personal Hub, not a deployed integration. Cookies and site storage never sync. No cloud-synced article library, AI integration, or comparative speed claim is advertised. The browser is open source under the MIT License.
 
 The website does not collect data or perform real sync, migration, sign-in, or pairing. The owner approved GitHub Pages hosting at the temporary project URL. The owner subsequently purchased `crescentbrowser.com` and authorized custom-domain configuration and SEO work. DNS was entered by the owner in their Namecheap account.
 
