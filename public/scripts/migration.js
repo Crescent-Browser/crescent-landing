@@ -58,10 +58,16 @@
   targetWindow.innerHTML = '<div class="mini-shell sidebar-shell" aria-hidden="true"><aside class="mini-sidebar crescent-mini-sidebar">' + dots + '<div class="mini-search">⌕ &nbsp; Search</div><div class="mini-favorites">' + favorites() + '</div><strong class="mini-space">◉ &nbsp; Work</strong><small class="mini-folder">⌑ &nbsp; The good stuff</small><div class="migrated-tabs">' + tabs() + '</div><span class="mini-new-tab">+ &nbsp; New tab</span><span class="mini-profile">W <i>Work</i><b>+</b></span></aside><div class="mini-content">' + url() + page() + '</div></div>';
   let current = 'Arc';
   let finishTimer = null;
-  // Import from Arc and Chrome ships in Crescent Browser for Mac; the other sources are still in development.
-  const importAvailable = name => name === 'Arc' || name === 'Chrome';
+  // What the shipped importer (desktop-v0.1.5, import_sources.h) brings from each source.
+  const importBrings = {
+    Arc: 'Spaces, folders, pinned pages and Favorites',
+    Chrome: 'bookmarks, tabs from the last session and extensions to review',
+    Dia: 'bookmarks and tabs from the last session',
+    Zen: 'workspaces, pinned tabs and open tabs',
+    Firefox: 'open tabs'
+  };
   function importStatus(name) {
-    return importAvailable(name) ? 'Import is available in Crescent Browser for Mac.' : 'Migration in development.';
+    return 'Import is available in Crescent Browser for Mac: ' + importBrings[name] + '.';
   }
   function description(name) {
     return name + ': ' + sources[name].detail + '. Illustration with sample content. ' + importStatus(name);
