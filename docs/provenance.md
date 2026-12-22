@@ -52,6 +52,8 @@ Zigzag (https://zigzagbrowser.com/) and Dia (https://www.diabrowser.com/) inform
 
 The 1200×630 social card started as an original code-composed graphic using the existing Prism mark, Outfit font, and landing colors. Its wordmark was changed to “Crescent Browser” with the built-in image generation tool on 2026-11-13, using the original card as the edit target, then resized to its existing delivery dimensions. The separate Prism logo assets are unchanged. Favicon/search/touch sizes derive from the same original mark. Metadata and JSON-LD describe the public project and website; no fabricated ratings, offers, release versions, or installed-platform availability are included.
 
+As of 2026-12-22 the page metadata points to `public/assets/crescent-social-v2.png`, a 1200×630 card rendered from the landing page itself: the current hero headline, the Prism mark, and the page's own desktop browser and iPhone illustrations (sample content), captured in a local WebKit render with no generated imagery. The earlier `crescent-social.png` stays in place so links already shared keep working. The new name makes link-preview caches fetch the new card.
+
 
 ### Sharing image edit prompt
 

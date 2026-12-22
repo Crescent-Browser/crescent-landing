@@ -27,7 +27,7 @@ for (const [path, canonical] of pages) {
   assert(html.includes('<link rel="canonical" href="' + canonical + '">'), path + ': canonical origin/path mismatch');
   assert(meta(html, 'robots')?.includes('index,follow'), path + ': page is not indexable');
   assert(meta(html, 'og:url') === canonical && meta(html, 'og:title') === title, path + ': Open Graph identity mismatch');
-  assert(meta(html, 'og:image') === origin + '/assets/crescent-social.png', path + ': missing social image');
+  assert(meta(html, 'og:image') === origin + '/assets/crescent-social-v2.png', path + ': missing social image');
   assert(meta(html, 'twitter:card') === 'summary_large_image' && meta(html, 'twitter:image') === meta(html, 'og:image'), path + ': missing large social card');
   assert([...html.matchAll(/<h1(?:\s|>)/g)].length === 1, path + ': expected one main heading');
   assert(!/<(?:img|link|script)[^>]+(?:src|href)="http:\/\//i.test(html), path + ': insecure asset reference');
@@ -47,7 +47,7 @@ assert(robots.includes('Allow: /') && robots.includes('Sitemap: ' + origin + '/s
 assert((await readFile('public/CNAME', 'utf8')).trim() === new URL(origin).hostname, 'Custom-domain intent mismatch');
 assert(meta(await readFile('public/404.html', 'utf8'), 'robots') === 'noindex,follow', '404 must not be indexed');
 for (const [path, width, height] of [
-  ['assets/crescent-social.png', 1200, 630],
+  ['assets/crescent-social-v2.png', 1200, 630],
   ['assets/favicon-96.png', 96, 96],
   ['assets/icon-192.png', 192, 192],
   ['assets/apple-touch-icon.png', 180, 180],
