@@ -1,0 +1,20 @@
+name: Blocking pack watch
+# Once a day, from outside the pack's own repository: has the ad blocking pack of Crescent Browser been renewed lately? It has a new version twice a week. If its repository or its schedules
+# have stopped, nothing there can say so any more; this fails instead, and GitHub writes a mail.
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          renewed=$(gh api repos/Crescent-Browser/crescent-blocking-pack/releases/latest --jq '.assets[] | select(.name == "pack-manifest.json") | .updated_at')
+          [ -n "$renewed" ] || { echo "There is no public pack."; exit 1; }
+          days=$(( ($(date +%s) - $(date -d "$renewed" +%s)) / 86400 )); echo "Renewed $days days ago."
+          [ "$days" -le 10 ] || { echo "Nothing new for $days days. See the Actions of crescent-blocking-pack."; exit 1; }
