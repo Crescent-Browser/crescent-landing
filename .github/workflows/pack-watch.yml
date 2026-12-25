@@ -1,5 +1,5 @@
 name: Blocking pack watch
-# Once a day, from outside the pack's own repository: has the ad blocking pack of Crescent Browser been renewed lately? It has a new version twice a week. If its repository or its schedules
+# Once a day, from outside the pack's own repository: has the ad blocking pack of Crescent Browser been renewed lately? It has a new version every third day or so. If its repository or its schedules
 # have stopped, nothing there can say so any more; this fails instead, and GitHub writes a mail.
 on:
   schedule:
