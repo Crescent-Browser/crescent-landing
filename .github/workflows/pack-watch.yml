@@ -1,0 +1,23 @@
+name: Blocking pack watch
+# Once a day, from outside the pack's own repository: has the ad blocking pack of Crescent Browser been renewed lately? It has a new version every third day or so. If its repository or its schedules
+# have stopped, nothing there can say so any more; this fails instead, and GitHub writes a mail.
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # its own daily look has to be running too: that is what notices everything else
+          looked=$(gh api 'repos/Crescent-Browser/crescent-blocking-pack/actions/workflows/watch.yml/runs?event=schedule&branch=main&status=completed&per_page=20' --jq '[.workflow_runs[] | select(.conclusion == "success" or .conclusion == "failure")][0].created_at // empty')
+          [ -n "$looked" ] && [ $(( ($(date +%s) - $(date -d "$looked" +%s)) / 86400 )) -le 3 ] || { echo "Its own Watch last ran on ${looked:-no day}. See the Actions of crescent-blocking-pack."; exit 1; }
+          renewed=$(gh api repos/Crescent-Browser/crescent-blocking-pack/releases/latest --jq '.assets[] | select(.name == "pack-manifest.json") | .updated_at')
+          [ -n "$renewed" ] || { echo "There is no public pack."; exit 1; }
+          days=$(( ($(date +%s) - $(date -d "$renewed" +%s)) / 86400 )); echo "Renewed $days days ago."
+          [ "$days" -le 10 ] || { echo "Nothing new for $days days. See the Actions of crescent-blocking-pack."; exit 1; }
