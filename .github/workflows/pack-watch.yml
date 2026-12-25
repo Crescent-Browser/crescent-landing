@@ -14,6 +14,9 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # its own daily look has to be running too: that is what notices everything else
+          looked=$(gh api 'repos/Crescent-Browser/crescent-blocking-pack/actions/workflows/watch.yml/runs?event=schedule&per_page=1' --jq '.workflow_runs[0].created_at // empty')
+          [ -n "$looked" ] && [ $(( ($(date +%s) - $(date -d "$looked" +%s)) / 86400 )) -le 3 ] || { echo "Its own Watch last ran on ${looked:-no day}. See the Actions of crescent-blocking-pack."; exit 1; }
           renewed=$(gh api repos/Crescent-Browser/crescent-blocking-pack/releases/latest --jq '.assets[] | select(.name == "pack-manifest.json") | .updated_at')
           [ -n "$renewed" ] || { echo "There is no public pack."; exit 1; }
           days=$(( ($(date +%s) - $(date -d "$renewed" +%s)) / 86400 )); echo "Renewed $days days ago."
